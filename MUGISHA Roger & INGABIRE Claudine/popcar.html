@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AGACART.com</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0f0f0f;
+  --text:#fff;
+  --card:#1c1c1c;
+  --primary:#e50914;
+}
+
+body.light{
+  --bg:#f5f5f5;
+  --text:#111;
+  --card:#ffffff;
+}
+
+body{
+  margin:0;
+  font-family:Poppins;
+
+  color:var(--text);
+  transition:.3s;
+
+}
+
+
+.navbar{
+  display:flex;
+  justify-content:space-between;
+  padding:15px 30px;
+  background:rgba(0,0,0,.6);
+  backdrop-filter:blur(10px);
+  position:fixed;
+  width:100%;
+  z-index:10;
+}
+
+.search{
+  padding:8px;
+  border:none;
+  border-radius:20px;
+}
+
+.nav-right{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.btn{
+  background:var(--primary);
+  border:none;
+  padding:8px 12px;
+  color:white;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+/* HERO */
+.hero{
+  height:70vh;
+  display:flex;
+  align-items:center;
+  padding:60px;
+  background:
+    linear-gradient(to right,rgba(0,0,0,.8),transparent), center/cover;
+}
+
+/* SECTION */
+.section{
+  padding:20px 40px;
+}
+
+.row{
+  display:flex;
+  gap:15px;
+  overflow-x:auto;
+}
+.row::-webkit-scrollbar{display:none;}
+
+.card{
+  min-width:180px;
+  background:var(--card);
+  border-radius:10px;
+  overflow:hidden;
+  transition:.3s;
+}
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+.card:hover{transform:scale(1.05);}
+
+.title{
+  padding:10px;
+  font-size:14px;
+}
+
+/* TOGGLE BUTTON */
+.toggle{
+  cursor:pointer;
+  font-size:18px;
+}
+
+/* DROPDOWN */
+.dropdown{
+  position:relative;
+}
+.menu{
+  position:absolute;
+  right:0;
+  top:30px;
+  background:var(--card);
+  display:none;
+  flex-direction:column;
+}
+.menu div{
+  padding:10px 20px;
+  cursor:pointer;
+}
+.menu div:hover{
+  background:var(--primary);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{padding:20px;}
+  .card{min-width:140px;}
+  .card img{height:200px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <input class="search" placeholder="Search...">
+
+  <div class="nav-right">
+    <div class="toggle" onclick="toggleTheme()">🌙</div>
+
+    <div class="dropdown">
+      <button class="btn" onclick="toggleMenu()">Menu</button>
+      <div class="menu" id="menu">
+        <div>Action</div>
+        <div>Drama</div>
+        <div>Comedy</div>
+        <div>About</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <h1>ZOTOPIA - Mr p</h1>
+    <p>A man becomes obsessed with a superstar.</p>
+    <button class="btn">Play Trailer</button>
+  </div>
+</div>
+
+<!-- SECTIONS -->
+<div class="section">
+  <h2>Trending Now 🔥</h2>
+  <div class="row" id="trending"></div>
+</div>
+
+<div class="section">
+  <h2>Recent 🔥</h2>
+  <div class="row" id="recent"></div>
+</div>
+
+<div class="section">
+  <h2>Seasons 🔥</h2>
+  <div class="row" id="season"></div>
+</div>
+
+<script>
+const data = [
+  {title:"coco",img:"c:\Users\Math\Desktop\DIVINE.jfif"},
+  {title:"kunguf panda",img:"/lKDIhc9FQibDiBQ57n3ELfZCyZg.jpg"},
+  {title:"moana 3",img:"/xBHvZcjRiWyobQ9kxBhO6B2dtRI.jpg"},
+  {title:"spark",img:"/4KssR5x4mJ7t.jpg"},
+  {title:"singer",img:"/zX5aR6.jpg"},
+  {title:"big foot family",img:"/Qf.jpg"}
+];
+
+function load(id){
+  const row=document.getElementById(id);
+  data.forEach(m=>{
+    const div=document.createElement("div");
+    div.className="card";
+    div.innerHTML=`
+      <img src="c:\Users\Math\Desktop\DIVINE.jfif${m.img}">
+      <div class="title">${m.title}</div>
+    `;
+    row.appendChild(div);
+  });
+}
+
+load("trending");
+load("recent");
+load("season");
+
+/* THEME TOGGLE */
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+
+/* MENU */
+function toggleMenu(){
+  const menu=document.getElementById("menu");
+  menu.style.display = menu.style.display==="flex" ? "none" : "flex";
+}
+
+/* SEARCH */
+document.querySelector(".search").addEventListener("input",e=>{
+  const val=e.target.value.toLowerCase();
+  document.querySelectorAll(".card").forEach(card=>{
+    card.style.display = card.innerText.toLowerCase().includes(val) ? "block":"none";
+  });
+});
+</script>
+
+</body>
+</html>

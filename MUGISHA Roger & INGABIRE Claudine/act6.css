@@ -1,0 +1,8 @@
+#card:hover{transform:scale(1.05);}
+#card{
+  min-width:180px;
+  background:var(--card);
+  border-radius:10px;
+  overflow:hidden;
+  transition:.3s;
+}

@@ -1,0 +1,31 @@
+
+    fieldset{
+        border-radius: 10%;
+        border-width: 50%;
+        background-color:rgba(49, 63, 75, 0.548);
+        color: #9c9292;
+        font-size: 13;
+        width: 80mm;
+        border-radius: 10px;
+        margin-top: 50mm;
+    }
+    input{
+        color:rgb(0, 0, 0) ;
+        font-size: 11;
+      border-radius: 5px;  
+    }
+    
+body{
+    background-color:rgb(0, 0, 0);
+}
+textarea{
+    border-radius:5px; 
+}
+#text{
+    width:40mm;
+}
+#email{
+   width:50mm; 
+   margin-left:1mm; 
+}
+#card:hover{transform:scale(1.05);}

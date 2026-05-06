@@ -1,0 +1,30 @@
+nav{
+    background-color: rgb(26, 19, 19);
+    height: 30mm;
+    width: auto;
+    padding: 10px;
+    padding-left: 10px;
+  
+  
+}
+img{
+    padding-left: 80mm;
+}
+a{
+    color: #ffff;
+    margin-left: 15mm;
+}
+fieldset{
+    border-radius: 3px;
+}
+p{
+    text-align: center;
+}
+
+footer{
+    background-color: rgb(26, 19, 19);
+    height: 15mm;
+    width: auto;
+    color: white;
+}
+

@@ -1,0 +1,15 @@
+nav{
+    background: #000;
+    height: 15mm;
+}
+button{
+    margin-left: 299mm;
+    background:rgb(64, 124, 253);
+    color: #fff;
+}
+a{
+    color: white;
+    font-weight: bold;
+     padding: 20mm;
+     text-align:center;
+}
